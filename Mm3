@@ -1,0 +1,158 @@
+--=== SCRIPT PRINCIPAL MM2 (COM CHAVE ANA) ===--
+-- Este código fica NO SEU GITHUB
+
+local Script = {}
+
+-- Configurações
+Script.Settings = {
+    Key = "Ana",
+    KeyURL = "https://mineurl.com/2844e0",
+    Version = "2.1",
+    Author = "Você"
+}
+
+-- Sistema de autenticação
+function Script.Authenticate()
+    -- Interface de autenticação
+    local authGUI = Instance.new("ScreenGui")
+    authGUI.Name = "AuthSystem"
+    authGUI.Parent = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+    
+    local mainFrame = Instance.new("Frame")
+    mainFrame.Size = UDim2.new(0, 400, 0, 280)
+    mainFrame.Position = UDim2.new(0.5, -200, 0.5, -140)
+    mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+    mainFrame.Parent = authGUI
+    
+    -- Título
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, 0, 0, 60)
+    title.Text = "🔐 SISTEMA DE CHAVE"
+    title.TextColor3 = Color3.fromRGB(255, 105, 180)
+    title.Font = Enum.Font.GothamBlack
+    title.TextSize = 24
+    title.BackgroundTransparency = 1
+    title.Parent = mainFrame
+    
+    -- Link para senha
+    local linkFrame = Instance.new("Frame")
+    linkFrame.Size = UDim2.new(0.9, 0, 0, 40)
+    linkFrame.Position = UDim2.new(0.05, 0, 0.25, 0)
+    linkFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+    linkFrame.Parent = mainFrame
+    
+    local linkText = Instance.new("TextLabel")
+    linkText.Size = UDim2.new(0.7, 0, 1, 0)
+    linkText.Text = Script.Settings.KeyURL
+    linkText.TextColor3 = Color3.fromRGB(100, 180, 255)
+    linkText.Font = Enum.Font.Gotham
+    linkText.TextSize = 14
+    linkText.TextXAlignment = Enum.TextXAlignment.Left
+    linkText.Parent = linkFrame
+    
+    local copyBtn = Instance.new("TextButton")
+    copyBtn.Size = UDim2.new(0.25, 0, 0.8, 0)
+    copyBtn.Position = UDim2.new(0.72, 0, 0.1, 0)
+    copyBtn.Text = "COPIAR"
+    copyBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 215)
+    copyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    copyBtn.Font = Enum.Font.GothamBold
+    copyBtn.Parent = linkFrame
+    
+    -- Campo de senha
+    local passwordBox = Instance.new("TextBox")
+    passwordBox.Size = UDim2.new(0.9, 0, 0, 45)
+    passwordBox.Position = UDim2.new(0.05, 0, 0.45, 0)
+    passwordBox.PlaceholderText = "Digite a senha encontrada no site..."
+    passwordBox.Text = ""
+    passwordBox.BackgroundColor3 = Color3.fromRGB(50, 50, 60)
+    passwordBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+    passwordBox.Font = Enum.Font.Gotham
+    passwordBox.Parent = mainFrame
+    
+    -- Botão de verificação
+    local verifyBtn = Instance.new("TextButton")
+    verifyBtn.Size = UDim2.new(0.9, 0, 0, 45)
+    verifyBtn.Position = UDim2.new(0.05, 0, 0.65, 0)
+    verifyBtn.Text = "🔓 VERIFICAR SENHA"
+    verifyBtn.BackgroundColor3 = Color3.fromRGB(255, 105, 180)
+    verifyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    verifyBtn.Font = Enum.Font.GothamBlack
+    verifyBtn.TextSize = 18
+    verifyBtn.Parent = mainFrame
+    
+    local status = Instance.new("TextLabel")
+    status.Size = UDim2.new(0.9, 0, 0, 25)
+    status.Position = UDim2.new(0.05, 0, 0.55, 0)
+    status.Text = ""
+    status.TextColor3 = Color3.fromRGB(255, 255, 255)
+    status.Font = Enum.Font.Gotham
+    status.BackgroundTransparency = 1
+    status.Parent = mainFrame
+    
+    -- Função para verificar senha
+    local function checkPassword(input)
+        local cleaned = string.gsub(input, "%s+", "")
+        return string.lower(cleaned) == string.lower(Script.Settings.Key)
+    end
+    
+    -- Eventos
+    copyBtn.MouseButton1Click:Connect(function()
+        if setclipboard then
+            setclipboard(Script.Settings.KeyURL)
+            copyBtn.Text = "✓ COPIADO"
+            wait(1.5)
+            copyBtn.Text = "COPIAR"
+        end
+    end)
+    
+    verifyBtn.MouseButton1Click:Connect(function()
+        if checkPassword(passwordBox.Text) then
+            status.Text = "✅ Senha correta! Carregando..."
+            status.TextColor3 = Color3.fromRGB(0, 255, 0)
+            
+            wait(1.5)
+            authGUI:Destroy()
+            Script.StartMM2Script() -- Iniciar o script do MM2
+        else
+            status.Text = "❌ Senha incorreta!"
+            status.TextColor3 = Color3.fromRGB(255, 50, 50)
+            passwordBox.Text = ""
+        end
+    end)
+    
+    -- Enter para enviar
+    passwordBox.FocusLost:Connect(function(enterPressed)
+        if enterPressed then
+            verifyBtn:MouseButton1Click()
+        end
+    end)
+end
+
+-- Função principal do MM2
+function Script.StartMM2Script()
+    print("========================================")
+    print("🎮 MURDER MYSTERY 2 SCRIPT CARREGADO")
+    print("🔑 Sistema de chave: ATIVADO")
+    print("👤 Desenvolvido por: "..Script.Settings.Author)
+    print("========================================")
+    
+    -- AQUI VOCÊ COLOCA O CÓDIGO DO SEU SCRIPT MM2
+    -- Ou carrega de outro link se quiser
+    
+    -- Exemplo: Carregar o autofarm do MM2
+    local mm2Script = game:HttpGet("https://raw.githubusercontent.com/spawnerscript/MurderMystery2/refs/heads/main/autofarm.lua")
+    loadstring(mm2Script)()
+    
+    -- Ou você pode colocar seu próprio código aqui diretamente
+    --[[
+    -- SEU CÓDIGO MM2 AQUI
+    local player = game.Players.LocalPlayer
+    -- ... resto do script
+    ]]
+end
+
+-- Iniciar o sistema
+Script.Authenticate()
+
+return Script
